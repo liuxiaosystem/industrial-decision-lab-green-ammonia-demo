@@ -2,9 +2,11 @@
 
 > A source-available demonstration of explainable industrial logistics decisions using **synthetic data only**.
 
-![Demo interface](docs/images/dashboard.png)
+## Live interactive Demo
 
-If the image is not present in a local checkout, follow the [real screenshot guide](docs/screenshot-guide.md). The screenshot is never generated or mocked.
+[Open the GitHub Pages Demo](https://liuxiaosystem.github.io/industrial-decision-lab-green-ammonia-demo/)
+
+The live page is the primary product demonstration; a static screenshot is not required.
 
 ## What this repository demonstrates
 

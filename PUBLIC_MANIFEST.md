@@ -6,7 +6,7 @@ This repository intentionally includes only:
 - simplified JSON Schema;
 - three-port synthetic sample dataset;
 - basic operating-cost calculation;
-- static interactive demo and screenshot;
+- static interactive demo;
 - installation instructions and unit tests.
 
 It intentionally excludes:
@@ -19,4 +19,3 @@ It intentionally excludes:
 - any internal, customer, employer, or non-public data and code.
 
 Before every public release, the maintainer runs a fail-closed private release audit.
-
