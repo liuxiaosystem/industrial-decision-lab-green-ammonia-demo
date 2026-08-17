@@ -1,0 +1,56 @@
+{
+  "dataset_id": "green_ammonia_public_demo_v1",
+  "source_type": "synthetic",
+  "confidence": "D",
+  "last_updated": "2026-08-17",
+  "warning": "All values are synthetic and must not be interpreted as real port facts or quotations.",
+  "origin": {
+    "origin_id": "DEMO-ORIGIN",
+    "origin_name": "吉林大安（示范起点）",
+    "latitude": 45.51,
+    "longitude": 124.29
+  },
+  "destination": {
+    "destination_id": "DEMO-KR",
+    "destination_name": "韩国代表节点"
+  },
+  "ports": [
+    {
+      "port_id": "DEMO-LYG",
+      "port_name": "连云港（合成样例）",
+      "liquid_ammonia_handling_available": true,
+      "annual_loading_capacity_t": 220000,
+      "port_handling_cost_cny_per_t": 135,
+      "sea_transport_cost_cny_per_t": 230,
+      "routes": [
+        {"mode": "road", "distance_km": 1700, "rate_cny_per_tkm": 0.85},
+        {"mode": "rail", "distance_km": 1850, "rate_cny_per_tkm": 0.38}
+      ]
+    },
+    {
+      "port_id": "DEMO-YIK",
+      "port_name": "营口港（合成样例）",
+      "liquid_ammonia_handling_available": false,
+      "annual_loading_capacity_t": 0,
+      "port_handling_cost_cny_per_t": 116,
+      "sea_transport_cost_cny_per_t": 220,
+      "routes": [
+        {"mode": "road", "distance_km": 650, "rate_cny_per_tkm": 0.85},
+        {"mode": "rail", "distance_km": 780, "rate_cny_per_tkm": 0.38}
+      ]
+    },
+    {
+      "port_id": "DEMO-TSN",
+      "port_name": "天津港（合成样例）",
+      "liquid_ammonia_handling_available": true,
+      "annual_loading_capacity_t": 150000,
+      "port_handling_cost_cny_per_t": 147,
+      "sea_transport_cost_cny_per_t": 250,
+      "routes": [
+        {"mode": "road", "distance_km": 1050, "rate_cny_per_tkm": 0.85},
+        {"mode": "rail", "distance_km": 1200, "rate_cny_per_tkm": 0.38}
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/industrial-decision-lab-lite.schema.json",
+  "title": "IndustrialDecisionLab Lite Logistics Dataset",
+  "type": "object",
+  "required": ["dataset_id", "source_type", "confidence", "origin", "destination", "ports"],
+  "properties": {
+    "dataset_id": {"type": "string", "minLength": 1},
+    "source_type": {"const": "synthetic"},
+    "confidence": {"const": "D"},
+    "last_updated": {"type": "string", "format": "date"},
+    "warning": {"type": "string"},
+    "origin": {"$ref": "#/$defs/origin"},
+    "destination": {"$ref": "#/$defs/destination"},
+    "ports": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/port"}}
+  },
+  "$defs": {
+    "origin": {
+      "type": "object",
+      "required": ["origin_id", "origin_name"],
+      "additionalProperties": true
+    },
+    "destination": {
+      "type": "object",
+      "required": ["destination_id", "destination_name"],
+      "additionalProperties": true
+    },
+    "route": {
+      "type": "object",
+      "required": ["mode", "distance_km", "rate_cny_per_tkm"],
+      "properties": {
+        "mode": {"enum": ["road", "rail"]},
+        "distance_km": {"type": "number", "minimum": 0},
+        "rate_cny_per_tkm": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "port": {
+      "type": "object",
+      "required": ["port_id", "port_name", "liquid_ammonia_handling_available", "annual_loading_capacity_t", "port_handling_cost_cny_per_t", "sea_transport_cost_cny_per_t", "routes"],
+      "properties": {
+        "port_id": {"type": "string"},
+        "port_name": {"type": "string"},
+        "liquid_ammonia_handling_available": {"type": "boolean"},
+        "annual_loading_capacity_t": {"type": "number", "minimum": 0},
+        "port_handling_cost_cny_per_t": {"type": "number", "minimum": 0},
+        "sea_transport_cost_cny_per_t": {"type": "number", "minimum": 0},
+        "routes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/route"}}
+      },
+      "additionalProperties": false
+    }
+  }
+}
+

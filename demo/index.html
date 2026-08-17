@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IndustrialDecisionLab 绿氨物流公开演示版。">
+  <title>IndustrialDecisionLab Lite Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span>ID</span><div><strong>IndustrialDecisionLab</strong><small>PUBLIC LITE DEMO</small></div></div>
+    <div class="badge">SYNTHETIC DATA · D</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">GREEN AMMONIA LOGISTICS</p><h1>港口选择不只是<br>距离最短</h1><p class="lead">一个可运行的公开简化版：比较陆运、港口和海运基础成本，并检查液氨能力与年处理能力。</p></div>
+      <aside><strong>Lite</strong><p>单起点 · 3 个合成港口<br>2 种陆运方式 · 基础成本</p></aside>
+    </section>
+
+    <section class="workspace">
+      <div class="controls panel">
+        <div class="heading"><p>SCENARIO</p><h2>公开演示参数</h2></div>
+        <label><span>年出口规模</span><output id="quantityValue">100,000 t</output><input id="quantity" type="range" min="3750" max="180000" step="1250" value="100000"></label>
+        <label><span>公路运价系数</span><output id="roadValue">×1.00</output><input id="roadFactor" type="range" min="0.7" max="1.3" step="0.05" value="1"></label>
+        <label><span>铁路运价系数</span><output id="railValue">×1.00</output><input id="railFactor" type="range" min="0.7" max="1.3" step="0.05" value="1"></label>
+        <button id="calculate">重新计算 <b>→</b></button>
+        <p class="notice">演示版不包含碳、风险、多目标、敏感性或参数标定逻辑。</p>
+      </div>
+
+      <div class="results">
+        <section class="recommend panel">
+          <div><p class="eyebrow">LOWEST FEASIBLE OPERATING COST</p><h2 id="recommended">—</h2><p id="route">正在读取合成样例…</p></div>
+          <div class="main-metric"><span>基础运营成本</span><strong id="totalCost">—</strong><small id="unitCost">—</small></div>
+        </section>
+
+        <section class="panel">
+          <div class="heading row"><div><p>PORT COMPARISON</p><h2>候选方案</h2></div><span>能力约束优先于成本</span></div>
+          <div class="table-wrap"><table><thead><tr><th>港口</th><th>方式</th><th>陆运距离</th><th>单位成本</th><th>总成本</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table></div>
+        </section>
+
+        <section class="explain panel">
+          <div><p class="eyebrow">WHY NOT NEAREST?</p><h2>最近港口可能不可行</h2></div>
+          <div id="explanation">—</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="boundary">
+      <div><p class="eyebrow">PUBLIC BOUNDARY</p><h2>公开的是证明能力的最小闭环</h2></div>
+      <ul><li>合成数据 Schema</li><li>基础成本计算</li><li>硬约束与排序</li><li>可运行静态 Demo</li><li>自动化测试</li></ul>
+      <div class="private"><strong>PRIVATE CORE</strong><p>完整优化、多目标、敏感性、标定、Ontology、Adapter 与客户接口未包含。</p></div>
+    </section>
+  </main>
+  <footer><span>Independent research prototype</span><span>Not for engineering, investment or safety decisions</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
+
